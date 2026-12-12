@@ -46,6 +46,7 @@ UI.bindStick = function(){
     var dx = t.clientX - cx, dy = t.clientY - cy, d = Math.hypot(dx, dy), max = 52;
     var k = d > max ? max/d : 1;
     UI.input.mx = (dx*k)/max; UI.input.my = (dy*k)/max;
+    var t = el('touch'); if(t) t.classList.add('moved');
     knob.style.left = (cx + dx*k) + 'px'; knob.style.top = (cy + dy*k) + 'px';
     e.preventDefault();
   }
