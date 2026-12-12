@@ -21,7 +21,7 @@ kbd{font-family:var(--sans);font-size:10px;letter-spacing:.14em;border:1px solid
   border-radius:3px;padding:2px 5px;color:var(--bone-dim);vertical-align:middle}
 
 /* ---------- HUD ---------- */
-#hud{position:absolute;left:0;right:0;top:0;z-index:6;padding:calc(12px + env(safe-area-inset-top)) 16px 0;display:flex;align-items:center;gap:14px;pointer-events:none}
+#hud{position:fixed;left:0;right:0;top:0;z-index:6;padding:calc(12px + env(safe-area-inset-top)) 16px 0;display:flex;align-items:center;gap:14px;pointer-events:none}
 #cluebar{display:flex;align-items:center;gap:9px;font-size:10px;letter-spacing:.22em;color:var(--bone-dim)}
 #cluedots{display:flex;gap:5px}
 #cluedots i{width:7px;height:7px;border:1px solid rgba(232,226,214,.45);border-radius:50%;display:block;transition:.35s}
@@ -33,14 +33,14 @@ kbd{font-family:var(--sans);font-size:10px;letter-spacing:.14em;border:1px solid
 .chip:hover{color:var(--bone);border-color:rgba(232,226,214,.32)}
 
 /* ---------- interact prompt ---------- */
-#prompt{position:absolute;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:7;
+#prompt{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:7;
   display:flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
   background:rgba(7,8,12,.78);border:1px solid var(--line);padding:9px 14px;border-radius:2px;backdrop-filter:blur(8px);
   animation:rise .35s ease both}
 @keyframes rise{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
 
 /* ---------- dialogue ---------- */
-#dialogue{position:absolute;left:0;right:0;bottom:0;z-index:8;padding:26px clamp(16px,5vw,64px) calc(30px + env(safe-area-inset-bottom));
+#dialogue{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:26px clamp(16px,5vw,64px) calc(30px + env(safe-area-inset-bottom));
   background:linear-gradient(to top,rgba(4,5,8,.97) 30%,rgba(4,5,8,.86) 70%,transparent);cursor:pointer}
 #dlg-who{font-size:10px;letter-spacing:.3em;color:var(--amber);margin-bottom:10px;text-transform:uppercase}
 #dlg-line{font-family:var(--serif);font-size:clamp(16px,2.4vw,21px);line-height:1.62;max-width:62ch;color:var(--bone);min-height:1.6em}
@@ -52,7 +52,7 @@ kbd{font-family:var(--sans);font-size:10px;letter-spacing:.14em;border:1px solid
 #dlg-hint{margin-top:16px;font-size:9.5px;letter-spacing:.24em;color:rgba(232,226,214,.35)}
 
 /* ---------- toast ---------- */
-#toast{position:absolute;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);z-index:9;
+#toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);z-index:9;
   font-family:var(--serif);font-style:italic;font-size:14px;color:var(--amber-hot);text-align:center;max-width:78vw;
   text-shadow:0 2px 18px rgba(0,0,0,.9);animation:fade 4.2s ease forwards}
 @keyframes fade{0%{opacity:0}12%{opacity:1}78%{opacity:1}100%{opacity:0}}
@@ -102,7 +102,7 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,11vw,86px);line
 #end-card b{color:var(--amber);font-weight:500}
 
 /* ---------- touch controls ---------- */
-#touch{position:absolute;inset:0;z-index:10;pointer-events:none}
+#touch{position:fixed;inset:0;z-index:10;pointer-events:none}
 #stick{position:absolute;left:0;bottom:0;width:50%;height:58%;pointer-events:auto}
 #stick-knob{position:absolute;width:64px;height:64px;border-radius:50%;border:1px solid rgba(232,226,214,.3);
   background:rgba(232,226,214,.07);transform:translate(-50%,-50%);left:0;top:0;opacity:0;transition:opacity .18s}
