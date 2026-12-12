@@ -12,6 +12,7 @@ H.init = function(S){
 H.reset = function(S, keepPosition){
   S.salim.state = S.phase >= 1 ? 'patrol' : 'dormant';
   S.salim.timer = 0; S.salim.searchT = 0;
+  S.salim.cooldown = 4;
   if(!keepPosition){ S.salim.x = 1700; S.salim.y = 690; S.salim.routeIdx = 0; }
   S.salim.target = null; S.salim.lastSeen = null;
 };
@@ -46,11 +47,12 @@ H.update = function(S, dt){
   s.visible = true;
   s.moving *= 0.9;
   s.timer += dt;
+  if(s.cooldown > 0) s.cooldown -= dt;
   var dx = p.x - s.x, dy = p.y - s.y, dist = Math.hypot(dx, dy);
   var sees = false;
   if(!S.hidden && S.map === 'floor' && dist < 340 && World.los('floor', s.x, s.y, p.x, p.y)){
     var ang = Math.atan2(dy, dx), da = Math.abs(((ang - s.ang + Math.PI*3) % (Math.PI*2)) - Math.PI);
-    if(dist < 95 || (da < 0.55 && dist < 320 && S.torchOn) || (da < 0.42 && dist < 250)) sees = true;
+    if(s.cooldown <= 0 && (dist < 68 || (da < 0.50 && dist < 285 && S.torchOn) || (da < 0.36 && dist < 195))) sees = true;
   }
   if(S.hidden && dist < 60 && Math.random() < dt*0.7) sees = false;
   if(sees && s.state !== 'chase'){
@@ -60,9 +62,9 @@ H.update = function(S, dt){
   if(s.state === 'chase'){
     if(sees){ s.lastSeen = {x:p.x, y:p.y}; }
     var tgt = S.hidden ? s.lastSeen : {x:p.x, y:p.y};
-    if(tgt) step(s, tgt.x, tgt.y, 148, dt);
-    if(!sees && s.timer > 2.6 && S.hidden){ s.state = 'search'; s.searchT = 0; }
-    else if(!sees && s.timer > 7){ s.state = 'search'; s.searchT = 0; }
+    if(tgt) step(s, tgt.x, tgt.y, 118, dt);
+    if(!sees && s.timer > 3.8 && S.hidden){ s.state = 'search'; s.searchT = 0; }
+    else if(!sees && s.timer > 9){ s.state = 'search'; s.searchT = 0; }
     if(!S.hidden && dist < 27 && S.map === 'floor'){ if(S.onCaught) S.onCaught(); }
   } else if(s.state === 'investigate'){
     if(s.target && step(s, s.target.x, s.target.y, 96, dt)) { s.state = 'search'; s.searchT = 0; }
@@ -80,7 +82,7 @@ H.update = function(S, dt){
     if(step(s, node.x, node.y, 62, dt)){ s.routeIdx++; if(Math.random() < 0.25) s.routeIdx++; }
     if(s.timer > 26){ s.routeIdx++; s.timer = 0; }
   }
-  if(S.hidden && s.state === 'chase' && s.timer > 2.6){ s.state = 'search'; s.searchT = 0; }
+  if(S.hidden && s.state === 'chase' && s.timer > 3.8){ s.state = 'search'; s.searchT = 0; }
   s.proximity = Math.max(0, 1 - dist/620);
 };
 

@@ -148,7 +148,7 @@ G.update = function(dt){
     var stepInt = sneak ? 0.62 : 0.34;
     if(S.noiseT > stepInt){
       S.noiseT = 0; Sound.step(sneak);
-      Hunt.noise(S, p.x, p.y, sneak ? 96 : 260);
+      Hunt.noise(S, p.x, p.y, sneak ? 78 : 215);
     }
   } else { p.walking *= 0.92; }
   Hunt.update(S, dt);

@@ -150,7 +150,13 @@ UI.choiceButtons = function(choices, cb){
 
 UI.advance = function(){
   var d = UI.dlg; if(!d) return;
-  if(!d.ready){ d.shown = d.total; d.ready = true; el('dlg-line').innerHTML = renderTokens(d.tokens, d.total); return; }
+  if(!d.ready){
+    d.shown = d.total; d.ready = true;
+    el('dlg-line').innerHTML = renderTokens(d.tokens, d.total);
+    el('dlg-hint').style.visibility = 'visible';
+    if(d.choices) UI.choiceButtons(d.choices, d.cb);
+    return;
+  }
   if(d.choices) return;
   UI.closeDialogue();
   if(d.cb) d.cb(-1);
