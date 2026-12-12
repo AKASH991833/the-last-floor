@@ -324,13 +324,14 @@ R.light = function(S){
   var d = R.dctx, m = World.maps[S.map];
   d.setTransform(R.dpr,0,0,R.dpr,0,0);
   d.globalCompositeOperation = 'source-over';
-  var dark = S.map === 'roof' ? 0.70 : 0.958;
+  var dark = S.map === 'roof' ? 0.70 : 0.94;
   d.fillStyle = 'rgba(3,4,8,' + dark + ')';
   d.fillRect(0, 0, R.cw, R.ch);
   d.globalCompositeOperation = 'destination-out';
+  try { d.filter = 'blur(7px)'; } catch(e){}
   var p = S.p;
   if(S.map === 'floor'){
-    punch(p.x, p.y, 430, 0.30);
+    punch(p.x, p.y, 470, 0.34);
     punch(p.x, p.y, S.torchOn ? 165 : 84, S.torchOn ? 0.96 : 0.82);
     if(S.torchOn) punchCone(p.x, p.y, p.ang, 480, 0.40, 0.97);
     punch(1600, 260, 190, 0.55);            // 704 window
@@ -341,6 +342,7 @@ R.light = function(S){
   } else {
     punch(p.x, p.y, 420, 0.55);
   }
+  try { d.filter = 'none'; } catch(e){}
   d.globalCompositeOperation = 'source-over';
   R.ctx.drawImage(R.dark, 0, 0, R.cw, R.ch);
   var c = R.ctx;

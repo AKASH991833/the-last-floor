@@ -73,8 +73,23 @@ UI.show = function(name){
 };
 
 UI.detectTouch = function(){
-  UI.touchMode = ('ontouchstart' in window) || navigator.maxTouchPoints > 0 || /Android|iPhone|iPad/i.test(navigator.userAgent);
+  /* Primary pointer, not touch capability: touchscreen laptops have a mouse and must keep desktop controls. */
+  var coarse = false;
+  try {
+    if(window.matchMedia){
+      coarse = window.matchMedia('(pointer: coarse)').matches;
+      if(coarse && window.matchMedia('(any-pointer: fine)').matches) coarse = false;
+    }
+  } catch(e){ coarse = false; }
+  UI.touchMode = coarse;
   return UI.touchMode;
+};
+
+UI.bootDone = function(){
+  var b = document.getElementById('boot');
+  if(!b || b.className.indexOf('gone') >= 0) return;
+  b.className += ' gone';
+  setTimeout(function(){ if(b.parentNode) b.parentNode.removeChild(b); }, 650);
 };
 
 UI.setObjective = function(text){ el('objective').textContent = text; };

@@ -17,6 +17,7 @@ function fresh(){
 }
 
 G.init = function(){
+  if(window.CG) CG.loadingStart();
   World.init();
   Render.init(document.getElementById('game'));
   UI.init(G);
@@ -28,6 +29,8 @@ G.init = function(){
   G.bindInput();
   UI.show('title');
   UI.setClues(0, 5);
+  if(window.CG){ CG.loadingStop(); CG.gameplayStop(); }
+  UI.bootDone();
   G.last = performance.now(); G.acc = 0;
   requestAnimationFrame(G.loop);
 };
@@ -42,13 +45,27 @@ G.bindInput = function(){
     if(/^[1-9]$/.test(k) && UI.dlg && UI.dlg.choices){ UI.pickChoice(parseInt(k, 10) - 1); return; }
     if(k === 'e' || k === ' ') G.act();
     if(k === 'j') G.openJournal();
-    if(k === 'escape') G.pause();
+    if(k === 'escape' || k === 'p') G.pause();
     if(k === 'f') G.toggleTorch();
     if(k === 'shift') G.S.sneakKey = true;
   });
   window.addEventListener('keyup', function(e){
     var k = e.key.toLowerCase(); G.keys[k] = false;
     if(k === 'shift') G.S.sneakKey = false;
+  });
+  /* keep the host page from scrolling on wheel, but leave scrollable panels working */
+  window.addEventListener('wheel', function(e){
+    var el = e.target;
+    while(el && el !== document.body){
+      if(el.scrollHeight > el.clientHeight + 4) return;
+      el = el.parentElement;
+    }
+    e.preventDefault();
+  }, {passive:false});
+  document.addEventListener('visibilitychange', function(){
+    if(!window.CG) return;
+    if(document.hidden) CG.gameplayStop();
+    else if(G.S && G.S.running && !G.S.paused && !G.S.over) CG.gameplayStart();
   });
 };
 
@@ -71,7 +88,8 @@ G.start = function(cont){
   S.onCaught = G.onCaught; S.onChaseStart = G.onChaseStart;
   Sound.init(); Sound.resume(); Sound.ambientStart();
   G.S.running = true; G.S.paused = false; G.S.over = false;
-  UI.show(null); UI.closeDialogue(); UI.setClues(S.clues.length, 5);
+  UI.show(null); UI.closeDialogue();
+  if(window.CG) CG.gameplayStart(); UI.setClues(S.clues.length, 5);
   UI.setObjective(Story.OBJECTIVES.start);
   G.refreshTorchButton();
   G.intro();
@@ -97,15 +115,17 @@ G.pause = function(){
   if(!G.S.running || G.S.over) return;
   if(UI.screen === 'pause'){ G.resume(); return; }
   G.S.paused = true; UI.show('pause');
+  if(window.CG) CG.gameplayStop();
 };
-G.resume = function(){ G.S.paused = false; UI.show(null); };
+G.resume = function(){ G.S.paused = false; UI.show(null); if(window.CG) CG.gameplayStart(); };
 
 G.openJournal = function(){
   if(!G.S.running) return;
   var items = G.S.clues.map(function(id){ return Story.CLUES[id]; });
   UI.journal(items); G.S.paused = true; UI.show('journal');
+  if(window.CG) CG.gameplayStop();
 };
-G.closeJournal = function(){ G.S.paused = false; UI.show(null); };
+G.closeJournal = function(){ G.S.paused = false; UI.show(null); if(window.CG) CG.gameplayStart(); };
 
 G.refreshTorchButton = function(){
   var b = document.getElementById('btn-torch'); if(b) b.classList.toggle('on', G.S.torchOn);
@@ -310,6 +330,7 @@ G.chooseEnding = function(){
 G.finish = function(key){
   var S = G.S;
   S.over = true; S.running = false;
+  if(window.CG){ CG.gameplayStop(); CG.happytime(); }
   var e = Story.ENDINGS[key];
   var secs = Math.floor(S.elapsed), mm = Math.floor(secs/60), ss = ('0' + (secs % 60)).slice(-2);
   var stats = {clues:S.clues.length, trust:S.flags.trust, caught:S.caught, timeStr:mm + ':' + ss};
