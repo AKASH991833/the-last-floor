@@ -43,11 +43,17 @@ function settle(env){
 CG.init = function(){
   var s = sdk();
   if(!s){ settle('none'); return; }
+  /* The SDK logs its own console errors when it is called on a host it does not
+     serve, so read the synchronous environment flag first and never touch a
+     disabled SDK. */
+  var env = null;
+  try { env = s.environment; } catch(e){ env = null; }
+  if(typeof env === 'string' && env){ settle(env); return; }
   try {
     if(typeof s.getEnvironment === 'function'){
       var r = s.getEnvironment();
       if(r && typeof r.then === 'function'){
-        r.then(function(env){ settle(env); }).catch(function(){ settle('disabled'); });
+        r.then(function(e){ settle(e); }).catch(function(){ settle('disabled'); });
       } else { settle(r); }
     } else { settle('unknown'); }
   } catch(e){ settle('disabled'); }
