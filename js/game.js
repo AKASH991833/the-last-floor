@@ -29,6 +29,7 @@ G.init = function(){
   G.bindInput();
   UI.show('title');
   UI.setClues(0, 5);
+  if(window.CG) CG.systemInfo(function(info){ if(info && info.device) UI.applyDevice(info.device.type); });
   if(window.CG){ CG.loadingStop(); CG.gameplayStop(); }
   UI.bootDone();
   G.last = performance.now(); G.acc = 0;

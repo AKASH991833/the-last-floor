@@ -32,6 +32,16 @@ CG.gameplayStart  = function(){ call('game.gameplayStart'); };
 CG.gameplayStop   = function(){ call('game.gameplayStop'); };
 CG.happytime      = function(){ call('game.happytime'); };
 
+CG.systemInfo = function(cb){
+  var s = sdk();
+  if(!s || !CG.enabled || !s.user || typeof s.user.getSystemInfo !== 'function') return;
+  try {
+    var r = s.user.getSystemInfo();
+    if(r && typeof r.then === 'function') r.then(cb).catch(function(){});
+    else if(r) cb(r);
+  } catch(e){}
+};
+
 function settle(env){
   CG.env = env || 'unknown';
   CG.known = true;

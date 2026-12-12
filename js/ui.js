@@ -74,16 +74,28 @@ UI.show = function(name){
 };
 
 UI.detectTouch = function(){
-  /* Primary pointer, not touch capability: touchscreen laptops have a mouse and must keep desktop controls. */
-  var coarse = false;
+  /* Primary pointer plus screen size, never touch capability alone: touchscreen laptops keep
+     desktop controls, phones and tablets always get the on-screen ones. */
+  var coarse = false, fine = false;
   try {
     if(window.matchMedia){
       coarse = window.matchMedia('(pointer: coarse)').matches;
-      if(coarse && window.matchMedia('(any-pointer: fine)').matches) coarse = false;
+      fine = window.matchMedia('(any-pointer: fine)').matches;
     }
-  } catch(e){ coarse = false; }
-  UI.touchMode = coarse;
+  } catch(e){}
+  var touchCapable = ('ontouchstart' in window) || (navigator.maxTouchPoints || 0) > 0;
+  var small = Math.min(window.innerWidth, window.innerHeight) < 820;
+  UI.touchMode = coarse || (touchCapable && (small || !fine));
   return UI.touchMode;
+};
+
+/* Called with the device type from the CrazyGames system info, which is the
+   device check their requirements ask for. */
+UI.applyDevice = function(type){
+  if(type !== 'mobile' && type !== 'tablet') return;
+  if(UI.touchMode) return;
+  UI.touchMode = true;
+  UI.show(UI.screen);
 };
 
 UI.bootDone = function(){
