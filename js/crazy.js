@@ -1,23 +1,29 @@
-/* CrazyGames SDK bridge. Every call is optional: if the SDK is missing or the
-   environment is 'disabled' (any host other than CrazyGames or localhost) the
-   game plays exactly the same. */
+/* CrazyGames SDK bridge.
+   Every call is optional and queued until the SDK reports its environment:
+   on any host other than CrazyGames or localhost the environment is 'disabled',
+   nothing is sent, and the game plays exactly the same. */
 (function(global){
 'use strict';
-var CG = { env:'unknown', ready:false };
+var CG = { env:'unknown', known:false, enabled:false, calls:[] };
 
 function sdk(){ return (global.CrazyGames && global.CrazyGames.SDK) || null; }
 
-function call(path){
-  var s = sdk(); if(!s) return null;
+function invoke(path){
+  var s = sdk(); if(!s) return;
   try {
     var parts = path.split('.'), obj = s;
     for(var i = 0; i < parts.length - 1; i++){ obj = obj && obj[parts[i]]; }
     var fn = obj && obj[parts[parts.length - 1]];
-    if(typeof fn !== 'function') return null;
+    if(typeof fn !== 'function') return;
     var r = fn.call(obj);
     if(r && typeof r.catch === 'function') r.catch(function(){});
-    return r;
-  } catch(e){ return null; }
+  } catch(e){}
+}
+
+function call(path){
+  if(!CG.known){ CG.calls.push(path); return; }
+  if(!CG.enabled) return;
+  invoke(path);
 }
 
 CG.loadingStart   = function(){ call('game.sdkGameLoadingStart'); };
@@ -26,18 +32,25 @@ CG.gameplayStart  = function(){ call('game.gameplayStart'); };
 CG.gameplayStop   = function(){ call('game.gameplayStop'); };
 CG.happytime      = function(){ call('game.happytime'); };
 
+function settle(env){
+  CG.env = env || 'unknown';
+  CG.known = true;
+  CG.enabled = (env === 'crazygames' || env === 'local');
+  var q = CG.calls; CG.calls = [];
+  if(CG.enabled){ for(var i = 0; i < q.length; i++) invoke(q[i]); }
+}
+
 CG.init = function(){
   var s = sdk();
-  if(!s){ CG.env = 'none'; return; }
+  if(!s){ settle('none'); return; }
   try {
     if(typeof s.getEnvironment === 'function'){
       var r = s.getEnvironment();
       if(r && typeof r.then === 'function'){
-        r.then(function(env){ CG.env = env || 'unknown'; CG.ready = true; })
-         .catch(function(){ CG.env = 'disabled'; });
-      } else { CG.env = r || 'unknown'; CG.ready = true; }
-    } else { CG.env = 'unknown'; CG.ready = true; }
-  } catch(e){ CG.env = 'disabled'; }
+        r.then(function(env){ settle(env); }).catch(function(){ settle('disabled'); });
+      } else { settle(r); }
+    } else { settle('unknown'); }
+  } catch(e){ settle('disabled'); }
 };
 
 CG.init();
