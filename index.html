@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#07080c">
+<title>THE LAST FLOOR</title>
+<meta name="description" content="A short mystery-survival game set on the seventh floor of an abandoned Mumbai apartment block.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" aria-label="Game view"></canvas>
+  <div id="grain"></div>
+  <div id="vignette"></div>
+
+  <div id="hud" class="hidden">
+    <div id="cluebar"><span class="cbar-label">CLUES</span><span id="cluedots"></span></div>
+    <div id="objective"></div>
+    <button id="btn-journal" class="chip" type="button">JOURNAL <kbd>J</kbd></button>
+  </div>
+
+  <div id="prompt" class="hidden"><kbd>E</kbd><span id="prompt-text"></span></div>
+
+  <div id="dialogue" class="hidden" role="dialog" aria-live="polite">
+    <div id="dlg-who"></div>
+    <div id="dlg-line"></div>
+    <div id="dlg-choices"></div>
+    <div id="dlg-hint">E / TAP</div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+  <div id="screen-title" class="screen">
+    <div class="title-wrap">
+      <div class="eyebrow">SAGAR KIRAN · DADAR WEST · 3:12 AM</div>
+      <h1>THE LAST<br>FLOOR</h1>
+      <p class="tagline">You do not remember the last three hours.</p>
+      <div class="menu">
+        <button id="btn-start" class="btn primary" type="button">BEGIN</button>
+        <button id="btn-continue" class="btn hidden" type="button">CONTINUE</button>
+        <button id="btn-how" class="btn" type="button">HOW TO PLAY</button>
+        <button id="btn-sound" class="btn small" type="button">SOUND: ON</button>
+      </div>
+      <div class="credit">An original short game. Best with headphones.</div>
+    </div>
+  </div>
+
+  <div id="screen-how" class="screen hidden">
+    <div class="panel">
+      <h2>HOW TO PLAY</h2>
+      <ul class="keys">
+        <li><span>Move</span><b>W A S D / ARROWS</b></li>
+        <li><span>Examine, talk, hide</span><b>E</b></li>
+        <li><span>Sneak (quiet)</span><b>SHIFT</b></li>
+        <li><span>Journal</span><b>J</b></li>
+        <li><span>Pause</span><b>ESC</b></li>
+        <li class="touch-only"><span>Phone</span><b>DRAG LEFT SIDE TO MOVE</b></li>
+      </ul>
+      <p class="note">Your torch is the only light. Something else on this floor is listening: walking is loud, sneaking is not. When it gets close, kill the light and hide.</p>
+      <button id="btn-how-back" class="btn primary" type="button">BACK</button>
+    </div>
+  </div>
+
+  <div id="screen-pause" class="screen hidden">
+    <div class="panel">
+      <h2>PAUSED</h2>
+      <div class="menu">
+        <button id="btn-resume" class="btn primary" type="button">RESUME</button>
+        <button id="btn-pause-sound" class="btn small" type="button">SOUND: ON</button>
+        <button id="btn-restart" class="btn" type="button">RESTART</button>
+      </div>
+      <p class="note">Progress saves on this device.</p>
+    </div>
+  </div>
+
+  <div id="screen-journal" class="screen hidden">
+    <div class="panel wide">
+      <h2>JOURNAL</h2>
+      <div id="journal-list"></div>
+      <button id="btn-journal-back" class="btn primary" type="button">CLOSE</button>
+    </div>
+  </div>
+
+  <div id="screen-ending" class="screen hidden">
+    <div class="ending-wrap">
+      <div id="end-kicker"></div>
+      <h2 id="end-title"></h2>
+      <div id="end-body"></div>
+      <div id="end-card"></div>
+      <div class="menu"><button id="btn-again" class="btn primary" type="button">PLAY AGAIN</button></div>
+    </div>
+  </div>
+
+  <div id="touch" class="hidden">
+    <div id="stick"><div id="stick-knob"></div></div>
+    <div id="tbtns">
+      <button id="btn-act" class="tbtn big" type="button">E</button>
+      <button id="btn-sneak" class="tbtn" type="button">SNEAK</button>
+      <button id="btn-torch" class="tbtn" type="button">LIGHT</button>
+      <button id="btn-pause" class="tbtn" type="button">II</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/audio.js"></script>
+<script src="js/content.js"></script>
+<script src="js/world.js"></script>
+<script src="js/render.js"></script>
+<script src="js/hunt.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+<script src="js/tests.js"></script>
+</body>
+</html>
