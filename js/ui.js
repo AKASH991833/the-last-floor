@@ -125,6 +125,7 @@ function renderTokens(tokens, n){
 
 UI.say = function(who, line, choices, cb){
   var d = el('dialogue');
+  if(typeof line !== 'string') line = (line && line.text) ? line.text : String(line == null ? '' : line);
   UI.dlg = {tokens:tokenize(line), total:0, shown:0, choices:choices || null, cb:cb, ready:false};
   for(var i=0;i<UI.dlg.tokens.length;i++) if(UI.dlg.tokens[i].text) UI.dlg.total += UI.dlg.tokens[i].text.length;
   el('dlg-who').textContent = who || '';

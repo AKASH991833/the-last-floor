@@ -22,6 +22,7 @@ G.init = function(){
   UI.init(G);
   UI.detectTouch();
   G.S = fresh();
+  G.S.onCaught = G.onCaught; G.S.onChaseStart = G.onChaseStart;
   Hunt.init(G.S);
   G.S.salim.visible = false;
   G.bindInput();
@@ -66,6 +67,7 @@ G.start = function(cont){
   var S = fresh();
   if(cont){ try{ var raw = localStorage.getItem('lastfloor.save'); if(raw){ var sv = JSON.parse(raw); S.flags = sv.flags; S.seen = sv.seen; S.clues = sv.clues; S.phase = sv.phase || 0; } }catch(e){} }
   G.S = S; Hunt.init(G.S); G.S.salim.visible = false;
+  S.onCaught = G.onCaught; S.onChaseStart = G.onChaseStart;
   Sound.init(); Sound.resume(); Sound.ambientStart();
   G.S.running = true; G.S.paused = false; G.S.over = false;
   UI.show(null); UI.closeDialogue(); UI.setClues(S.clues.length, 5);
@@ -171,7 +173,7 @@ G.act = function(){
   if(S.hidden){ S.hidden = false; Sound.hide(); UI.toast('You slip back out.'); return; }
   var p = S.near; if(!p) return;
   if(p.kind === 'clue') return G.clue(p);
-  if(p.kind === 'read'){ Sound.paper(); return UI.say('', Story.READS[p.read] || 'Nothing you can use.', null, function(){}); }
+  if(p.kind === 'read'){ Sound.paper(); var rr = Story.READS[p.read]; return UI.say('', (rr && rr.text) || 'Nothing you can use.', null, function(){}); }
   if(p.kind === 'take') return G.take(p);
   if(p.kind === 'hide') return G.hide(p);
   if(p.kind === 'npc') return G.talk();
@@ -203,7 +205,7 @@ G.take = function(p){
   if(S.flags[p.item]) return;
   S.flags[p.item] = true;
   Sound.paper();
-  UI.say('', Story.READS[p.read], null, function(){ UI.toast('Taken.'); });
+  UI.say('', (Story.READS[p.read] || {}).text || 'Taken.', null, function(){ UI.toast('Taken.'); });
   var arr = World.byMap.floor, i = arr.indexOf(p); if(i >= 0) arr.splice(i, 1);
   S.near = null; UI.prompt(null);
 };
@@ -216,7 +218,7 @@ G.hide = function(p){
 
 G.terraceDoor = function(){
   var S = G.S;
-  if(!S.flags.key){ Sound.door(); return UI.say('', Story.READS.terrace, null, function(){ UI.toast('Padlocked. Somebody on this floor has the key.'); }); }
+  if(!S.flags.key){ Sound.door(); return UI.say('', Story.READS.terrace.text, null, function(){ UI.toast('Padlocked. Somebody on this floor has the key.'); }); }
   Sound.door(); S.locked = true; S.fade = 1;
   setTimeout(function(){
     S.map = 'roof'; S.p.x = 600; S.p.y = 660; S.p.ang = -Math.PI/2; S.snapCam = true; S.mapName = 'TERRACE';
