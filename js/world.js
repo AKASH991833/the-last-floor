@@ -78,7 +78,7 @@ function buildFloor(){
   // 706
   F(640,1080,150,90,'bed'); F(960,800,60,110,'cupboard'); F(640,830,110,60,'table');
   // cabin
-  F(1090,800,150,60,'counter'); F(1300,900,50,60,'chair');
+  F(1085,800,70,120,'counter'); F(1300,880,50,60,'chair');
   // stairwell
   F(1440,1100,200,80,'crate'); F(1700,820,80,120,'stairsdown');
   W.floor = {w:1900, h:1280, walls:walls, furn:furn, rooms:flats,
@@ -104,15 +104,15 @@ function props(){
     {id:'notice', map:'floor', x:1745, y:690, r:52, kind:'clue', clue:'notice', prompt:'Read the notice'},
     {id:'kulkarni', map:'floor', x:1540, y:250, r:56, kind:'clue', clue:'kulkarni', prompt:'Look at the chair'},
     {id:'badge', map:'floor', x:1590, y:1085, r:50, kind:'clue', clue:'badge', prompt:'Examine the toolbox'},
-    {id:'log', map:'floor', x:1145, y:845, r:50, kind:'clue', clue:'log', prompt:'Open the register'},
+    {id:'log', map:'floor', x:1125, y:870, r:50, kind:'clue', clue:'log', prompt:'Open the register'},
     // reads
     {id:'chair', map:'floor', x:1600, y:300, r:40, kind:'read', read:'chair', prompt:'Look out of the window'},
     {id:'photo', map:'floor', x:1450, y:300, r:38, kind:'read', read:'photo', prompt:'The photograph'},
     {id:'lift', map:'floor', x:150, y:690, r:56, kind:'read', read:'lift', prompt:'The lift'},
     {id:'fire', map:'floor', x:1770, y:1100, r:50, kind:'read', read:'fire', prompt:'The fire escape'},
-    {id:'drum', map:'floor', x:520, y:860, r:52, kind:'read', read:'drum', prompt:'The drums'},
-    {id:'bed705', map:'floor', x:250, y:1120, r:50, kind:'read', read:'bed', prompt:'The mattress'},
-    {id:'cabin', map:'floor', x:1100, y:830, r:46, kind:'read', read:'cabin', prompt:'The cabin'},
+    {id:'drum', map:'floor', x:596, y:860, r:52, kind:'read', read:'drum', prompt:'The drums'},
+    {id:'bed705', map:'floor', x:280, y:1068, r:50, kind:'read', read:'bed', prompt:'The mattress'},
+    {id:'cabin', map:'floor', x:1300, y:830, r:46, kind:'read', read:'cabin', prompt:'The cabin'},
     {id:'stairs', map:'floor', x:1700, y:940, r:54, kind:'read', read:'stairsdown', prompt:'The stairs down'},
     // takes
     {id:'water', map:'floor', x:610, y:230, r:42, kind:'take', read:'water', item:'hasWater', prompt:'Take the water'},
@@ -120,10 +120,10 @@ function props(){
     // hide spots
     {id:'hide703', map:'floor', x:1200, y:230, r:40, kind:'hide', prompt:'Hide in the cupboard'},
     {id:'hide705', map:'floor', x:210, y:1090, r:44, kind:'hide', prompt:'Hide under the bed'},
-    {id:'hide704', map:'floor', x:1340, y:230, r:40, kind:'hide', prompt:'Hide in the cupboard'},
+    {id:'hide704', map:'floor', x:1315, y:300, r:40, kind:'hide', prompt:'Hide in the cupboard'},
     {id:'hide706', map:'floor', x:980, y:840, r:40, kind:'hide', prompt:'Hide in the cupboard'},
     // npc + doors
-    {id:'yusuf', map:'floor', x:1215, y:905, r:60, kind:'npc', prompt:'Talk'},
+    {id:'yusuf', map:'floor', x:1230, y:900, r:60, kind:'npc', prompt:'Talk'},
     {id:'terrace', map:'floor', x:1775, y:1000, r:52, kind:'door', prompt:'The terrace door'},
     // roof
     {id:'flare', map:'roof', x:960, y:150, r:60, kind:'flare', prompt:'Light the flare'}

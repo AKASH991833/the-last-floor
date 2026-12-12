@@ -141,7 +141,7 @@ UI.choiceButtons = function(choices, cb){
   var box = el('dlg-choices'); box.innerHTML = '';
   choices.forEach(function(c, i){
     var b = document.createElement('button');
-    b.type = 'button'; b.textContent = c.text;
+    b.type = 'button'; b.textContent = (i + 1) + '.  ' + c.text;
     b.onclick = function(ev){ ev.stopPropagation(); box.innerHTML = ''; Sound.ui(); cb(i); };
     box.appendChild(b);
   });
@@ -154,6 +154,13 @@ UI.advance = function(){
   if(d.choices) return;
   UI.closeDialogue();
   if(d.cb) d.cb(-1);
+};
+
+UI.pickChoice = function(i){
+  var d = UI.dlg; if(!d || !d.ready || !d.choices) return false;
+  var btns = el('dlg-choices').querySelectorAll('button');
+  if(!btns[i]) return false;
+  btns[i].click(); return true;
 };
 
 UI.closeDialogue = function(){ el('dialogue').classList.add('hidden'); UI.dlg = null; };

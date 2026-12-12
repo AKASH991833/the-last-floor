@@ -12,7 +12,7 @@ function fresh(){
     seen:{}, clues:[], phase:0, hidden:false, hideProp:null,
     torchOn:true, near:null, dread:0, fade:1, flash:0, shake:0,
     caught:0, yusufVisible:false, snapCam:true, mapName:'SEVENTH FLOOR',
-    yusuf:{x:1215, y:905}
+    yusuf:{x:1230, y:900}
   };
 }
 
@@ -39,6 +39,7 @@ G.bindInput = function(){
     if(['arrowup','arrowdown','arrowleft','arrowright',' '].indexOf(k) >= 0) e.preventDefault();
     if(G.keys[k]) return;
     G.keys[k] = true;
+    if(/^[1-9]$/.test(k) && UI.dlg && UI.dlg.choices){ UI.pickChoice(parseInt(k, 10) - 1); return; }
     if(k === 'e' || k === ' ') G.act();
     if(k === 'j') G.openJournal();
     if(k === 'escape') G.pause();
