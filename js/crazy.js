@@ -53,6 +53,11 @@ function settle(env){
 CG.init = function(){
   var s = sdk();
   if(!s){ settle('none'); return; }
+  /* On a CrazyGames host the SDK is always live, and its QA tool needs the
+     loading events immediately, so do not wait for an environment probe there. */
+  try {
+    if(/(^|\.)crazygames\.com$/.test(location.hostname)){ settle('crazygames'); return; }
+  } catch(e){}
   /* The SDK logs its own console errors when it is called on a host it does not
      serve, so read the synchronous environment flag first and never touch a
      disabled SDK. */
